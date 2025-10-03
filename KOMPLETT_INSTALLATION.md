@@ -1,6 +1,7 @@
 # 🚀 AI Kubernetes Demo - Komplett Installationsguide (251002)
 
 ## 📋 Din Setup
+- **Machine:** n1-standard-4 (4 vCPUs, 15 GB Memory), 1 x NVIDIA T4 (GCP)
 - **OS:** Debian 11 ✅
 - **Python:** 3.10 (används ej - containers har egen Python)
 - **CUDA:** 12.4 ✅ Perfekt!
@@ -14,7 +15,7 @@ Du behöver installera 5 saker i denna ordning:
 
 1. **containerd** - Container runtime (Kubernetes använder denna)
 2. **NVIDIA Container Toolkit** - GPU-stöd i containers
-3. **Docker** - För att bygga frontend-imagen
+3. **Docker** - För att bygga frontend-imagen (eller podman/buildah)
 4. **Kubernetes 1.34** - Orchestration (kubeadm, kubelet, kubectl) - **SENASTE STABLE**
 5. **Pod Network** - Cilium (för pod-kommunikation) - **MODERN eBPF-BASERAD CNI**
 
@@ -273,7 +274,7 @@ cilium status
 
 ```bash
 # Installera NVIDIA device plugin för Kubernetes
-kubectl create -f https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.14.5/nvidia-device-plugin.yml
+kubectl apply -f https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.14.5/nvidia-device-plugin.yml
 
 # Vänta på pod att starta (viktigt!)
 echo "Waiting for NVIDIA device plugin to start..."

@@ -13,7 +13,7 @@ NC='\033[0m' # No Color
 
 # Steg 1: Installera NVIDIA device plugin
 echo -e "${BLUE}Steg 1: Installera NVIDIA GPU Support${NC}"
-kubectl create -f https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.14.5/nvidia-device-plugin.yml 2>/dev/null || echo "NVIDIA plugin redan installerad"
+kubectl apply -f https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.14.5/nvidia-device-plugin.yml 2>/dev/null || echo "NVIDIA plugin redan installerad"
 echo ""
 
 # Vänta lite
@@ -54,12 +54,12 @@ kubectl apply -f 00-namespace.yaml
 echo ""
 
 # Steg 4: Deploya LLM-server
-echo -e "${BLUE}Steg 4: Deployar LLM-server (TinyLlama-1.1B)${NC}"
-kubectl apply -f 01-llm-tinyllama.yaml
+echo -e "${BLUE}Steg 4: Deployar LLM-server (IBM Granite-2B)${NC}"
+kubectl apply -f 01-llm-granite3b.yaml
 kubectl apply -f 02-llm-service.yaml
 echo ""
 
-# Steg 5: Deploya frontend
+# Steg 5: Deploya frontend  
 echo -e "${BLUE}Steg 5: Deployar chat-frontend${NC}"
 kubectl apply -f 03-frontend-deployment.yaml
 kubectl apply -f 04-frontend-service.yaml
