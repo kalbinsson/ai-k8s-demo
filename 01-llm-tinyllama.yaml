@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-server
+  namespace: ai-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: llm-server
+  template:
+    metadata:
+      labels:
+        app: llm-server
+    spec:
+      containers:
+      - name: vllm
+        image: vllm/vllm-openai:latest
+        args:
+          - --model
+          - TinyLlama/TinyLlama-1.1B-Chat-v1.0
+          - --host
+          - "0.0.0.0"
+          - --port
+          - "8000"
+          - --gpu-memory-utilization
+          - "0.5"
+          - --max-model-len
+          - "2048"
+          - --dtype
+          - half
+          - --chat-template
+          - "{% for message in messages %}{% if message['role'] == 'user' %}### User:\n{{ message['content'] }}\n\n{% elif message['role'] == 'assistant' %}### Assistant:\n{{ message['content'] }}\n\n{% endif %}{% endfor %}### Assistant:\n"
+        ports:
+        - containerPort: 8000
+          name: http
+        resources:
+          limits:
+            nvidia.com/gpu: 1
+          requests:
+            nvidia.com/gpu: 1
+        env:
+        - name: HUGGING_FACE_HUB_TOKEN
+          value: ""
